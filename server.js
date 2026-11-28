@@ -54,6 +54,32 @@ app.post('/api/flags', (req, res) => {
   res.status(201).json(newFlag);
 });
 
+// Issue #3: List all flags
+app.get('/api/flags', (req, res) => {
+    const flags = readFlags();
+    res.status(200).json(flags);
+});
+
+// Issue #4: Delete a flag
+app.delete('/api/flags/:id', (req, res) => {
+    const flags = readFlags();
+    const id = Number(req.params.id);
+
+    const index = flags.findIndex(flag => flag.id === id);
+
+    if (index === -1) {
+        return res.status(404).json({
+            error: 'Flag not found'
+        });
+    }
+
+    flags.splice(index, 1);
+    saveFlags(flags);
+
+    res.status(200).json({
+        message: 'Flag deleted successfully'
+    });
+});
 app.listen(PORT, () => {
   console.log(`LaunchLab running at http://localhost:${PORT}`);
 });
