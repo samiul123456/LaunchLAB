@@ -22,7 +22,11 @@ function saveFlags(flags) {
 
 // Issue #1: Create a flag
 app.post('/api/flags', (req, res) => {
-  const name = (req.body.name || '').trim();
+   // Error check: name must be text
+  if (typeof req.body.name !== 'string') {
+    return res.status(400).json({ error: 'Flag name must be text' });
+  }
+  const name = req.body.name.trim();
 
   // Error check: name must not be empty
   if (!name) {
