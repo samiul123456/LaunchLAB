@@ -68,6 +68,55 @@ app.patch('/api/flags/:id/toggle', (req, res) => {
   res.json(flag);
 });
 
+// Issue #5: Set percentage rollout (0 to 100)
+app.patch('/api/flags/:id/rollout', (req, res) => {
+  const percentage = req.body.percentage;
+
+  // Error check: must be a whole number from 0 to 100
+  if (!Number.isInteger(percentage) || percentage < 0 || percentage > 100) {
+    return res.status(400).json({ error: 'Percentage must be a whole number from 0 to 100' });
+  }
+
+  const flags = readFlags();
+  const flag = flags.find(f => f.id === Number(req.params.id));
+
+  // Error check: the flag must exist
+  if (!flag) {
+    return res.status(404).json({ error: 'Flag not found' });
+  }
+
+  flag.rollout = percentage;
+  saveFlags(flags);
+  res.json(flag);
+});
+
+// Issue #5: Check if a user sees the flag
+app.get('/api/flags/:id/check', (req, res) => {
+  const userId = req.query.user;
+
+  // Error check: we need a user id
+  if (!userId) {
+    return res.status(400).json({ error: 'User id is required' });
+  }
+
+  const flags = readFlags();
+  const flag = flags.find(f => f.id === Number(req.params.id));
+
+  if (!flag) {
+    return res.status(404).json({ error: 'Flag not found' });
+  }
+
+  // Turn the user id into a number from 0 to 99 (always the same for the same user)
+  let total = 0;
+  for (const char of userId) {
+    total += char.charCodeAt(0);
+  }
+  const bucket = total % 100;
+
+  // The user sees the feature only if the flag is ON and they are inside the percentage
+  const active = flag.enabled && bucket < flag.rollout;
+  res.json({ flag: flag.name, user: userId, active: active });
+});
 
 app.listen(PORT, () => {
   console.log(`LaunchLab running at http://localhost:${PORT}`);
