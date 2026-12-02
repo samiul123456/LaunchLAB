@@ -1,0 +1,43 @@
+
+@startuml data-model
+
+title LaunchLAB - Feature Flag Data Model
+
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam class {
+    BackgroundColor #EEF2FF
+    BorderColor #6366F1
+    FontColor #1E293B
+}
+
+class FeatureFlag <<Data Model>> {
+    + id : Number
+    + name : String
+    + description : String
+    + enabled : Boolean
+    + rollout : Number
+    + createdAt : String
+}
+
+class FlagStorage <<JSON File>> {
+    flags : FeatureFlag[]
+}
+
+FlagStorage "1" *-- "0..*" FeatureFlag : stores
+
+note right of FeatureFlag
+    Unique ID
+    Unique flag name
+    Default enabled: false
+    Default rollout: 100%
+    Rollout range: 0-100%
+    ISO creation timestamp
+end note
+
+note bottom of FlagStorage
+    File: flags.json
+    Persistent local storage
+end note
+
+@enduml

@@ -1,0 +1,70 @@
+
+@startuml sequence-diagram
+
+title LaunchLAB - UML Sequence Diagram
+
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam sequence {
+    ArrowColor #6366F1
+    ParticipantBorderColor #6366F1
+    ParticipantBackgroundColor #EEF2FF
+    LifeLineBorderColor #94A3B8
+}
+
+actor Developer
+participant "Web Dashboard" as UI
+participant "Express REST API" as API
+database "flags.json" as DB
+
+== Load Feature Flags ==
+
+Developer -> UI: Open dashboard
+UI -> API: GET /api/flags
+API -> DB: Read feature flags
+DB --> API: Flag data
+API --> UI: 200 OK + JSON
+UI --> Developer: Display flags and statistics
+
+== Create Feature Flag ==
+
+Developer -> UI: Enter flag details
+UI -> API: POST /api/flags
+
+alt Valid and unique name
+    API -> DB: Save new feature flag
+    DB --> API: Data saved
+    API --> UI: 201 Created
+    UI -> API: Refresh flag list
+    API -> DB: Read updated flags
+    DB --> API: Updated data
+    API --> UI: 200 OK
+    UI --> Developer: Display updated dashboard
+else Invalid name
+    API --> UI: 400 Bad Request
+    UI --> Developer: Display error
+else Duplicate name
+    API --> UI: 409 Conflict
+    UI --> Developer: Display error
+end
+
+== Delete Feature Flag ==
+
+Developer -> UI: Select and confirm deletion
+UI -> API: DELETE /api/flags/:id
+
+alt Flag exists
+    API -> DB: Remove feature flag
+    DB --> API: Data saved
+    API --> UI: 200 OK
+    UI -> API: Refresh flag list
+    API -> DB: Read updated flags
+    DB --> API: Updated data
+    API --> UI: 200 OK
+    UI --> Developer: Display updated dashboard
+else Flag not found
+    API --> UI: 404 Not Found
+    UI --> Developer: Display error
+end
+
+@enduml
