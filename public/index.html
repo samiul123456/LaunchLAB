@@ -1,0 +1,110 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LaunchLAB | Feature Management</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="logo">⚡ LaunchLAB</div>
+        <span class="nav-label">Feature Management Platform</span>
+    </header>
+
+    <main class="container">
+
+        <section class="welcome">
+            <span class="eyebrow">CONTROL CENTRE</span>
+            <h1>Feature Flag Dashboard</h1>
+            <p>Manage, monitor and control your application features.</p>
+        </section>
+
+        <section class="stats" aria-label="Flag statistics">
+            <div class="stat-card">
+                <h3>Total Flags</h3>
+                <span id="totalFlags">0</span>
+            </div>
+
+            <div class="stat-card active">
+                <h3>Active Flags</h3>
+                <span id="activeFlags">0</span>
+            </div>
+
+            <div class="stat-card inactive">
+                <h3>Inactive Flags</h3>
+                <span id="inactiveFlags">0</span>
+            </div>
+        </section>
+
+        <section class="panel">
+            <h2>Create Feature Flag</h2>
+            <p>Introduce new features with greater control.</p>
+
+            <form id="createFlagForm">
+                <div class="form-group">
+                    <label for="flagName">Flag Name</label>
+                    <input type="text" id="flagName"
+                           placeholder="e.g. dark-mode" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="flagDescription">Description</label>
+                    <textarea id="flagDescription"
+                              placeholder="Describe your feature"></textarea>
+                </div>
+
+                <button type="submit" class="primary-btn">
+                    + Create Flag
+                </button>
+            </form>
+
+            <p id="message" role="status" aria-live="polite"></p>
+        </section>
+
+        <section class="panel">
+            <div class="section-header">
+                <div>
+                    <h2>All Feature Flags</h2>
+                    <p>Manage your existing features.</p>
+                </div>
+
+                <input type="search" id="searchFlags"
+                       aria-label="Search flags"
+                       placeholder="Search flags...">
+            </div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Description</th>
+                            <th>Status</th>
+                            <th>Rollout</th>
+                            <th>Created</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="flagList">
+                        <tr>
+                            <td colspan="6">Loading feature flags...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>LaunchLAB &copy; 2026 | Software Engineering Project</p>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
