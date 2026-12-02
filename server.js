@@ -80,6 +80,24 @@ app.delete('/api/flags/:id', (req, res) => {
         message: 'Flag deleted successfully'
     });
 });
+// Turn a flag ON or OFF (Issue #2)
+app.patch('/api/flags/:id/toggle', (req, res) => { const flags = readFlags();
+    const index = flags.findIndex(f => String(f.id) === String(req.params.id));
+
+    if (index === -1) {
+        return res.status(404).json({
+            error: 'Flag not found'
+        });
+    }
+
+    flags[index].enabled = !flags[index].enabled;
+    saveFlags(flags);
+
+    res.status(200).json({
+        message: `Flag is now ${flags[index].enabled ? 'ON' : 'OFF'}`,
+        flag: flags[index]
+    });
+});
 app.listen(PORT, () => {
   console.log(`LaunchLab running at http://localhost:${PORT}`);
 });
