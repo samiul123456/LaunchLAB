@@ -84,6 +84,13 @@ function displayFlags() {
         status.className = flag.enabled
             ? 'status status-on'
             : 'status status-off';
+            // Click the badge to turn the flag ON/OFF (Issue #2)
+            status.style.cursor = 'pointer';
+            status.title = 'Click to turn ON/OFF';
+            status.addEventListener('click', async () => {
+                await fetch(`/api/flags/${flag.id}/toggle`, { method: 'PATCH' });
+                location.reload();
+            });
 
         statusCell.appendChild(status);
 
