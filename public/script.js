@@ -108,7 +108,17 @@ function displayFlags() {
         deleteButton.addEventListener('click', () => {
             deleteFlag(flag.id, flag.name);
         });
+const toggleButton = document.createElement('button');
 
+toggleButton.type = 'button';
+toggleButton.textContent = flag.enabled ? 'Turn OFF' : 'Turn ON';
+toggleButton.className = 'toggle-btn';
+
+toggleButton.addEventListener('click', () => {
+    toggleFlag(flag.id, toggleButton);
+});
+
+actionCell.appendChild(toggleButton);
         actionCell.appendChild(deleteButton);
     });
 }
@@ -173,7 +183,31 @@ async function deleteFlag(id, name) {
         showMessage('Feature flag deleted successfully!', 'success');
 
         await loadFlags();
+// Toggle feature flag ON or OFF
+async function toggleFlag(id, button) {
+    button.disabled = true;
 
+    try {
+        const response = await fetch(`${API_URL}/${id}/toggle`, {
+            method: 'PATCH'
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.error || 'Unable to toggle flag');
+        }
+
+        showMessage(data.message || 'Flag updated successfully!', 'success');
+
+        await loadFlags();
+
+    } catch (error) {
+        showMessage(error.message, 'error');
+    } finally {
+        button.disabled = false;
+    }
+}
     } catch (error) {
         showMessage(error.message, 'error');
     }

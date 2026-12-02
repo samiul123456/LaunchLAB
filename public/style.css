@@ -369,3 +369,25 @@ footer {
         transform: none;
     }
 }
+/* Feature flag toggle button */
+.toggle-btn {
+    background: #4f46e5;
+    color: #ffffff;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-right: 8px;
+    transition: background 0.2s ease;
+}
+
+.toggle-btn:hover {
+    background: #4338ca;
+}
+
+.toggle-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
