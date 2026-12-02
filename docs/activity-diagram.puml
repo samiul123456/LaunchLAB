@@ -1,0 +1,79 @@
+
+@startuml activity-diagram
+
+title LaunchLAB - UML Activity Diagram
+
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam activity {
+    BackgroundColor #EEF2FF
+    BorderColor #6366F1
+    FontColor #1E293B
+    DiamondBackgroundColor #FEF3C7
+    DiamondBorderColor #D97706
+}
+
+start
+
+:Open LaunchLAB Dashboard;
+:Request feature flags from backend;
+
+if (API request successful?) then (Yes)
+
+    :Display feature flags;
+    :Update dashboard statistics;
+
+    repeat
+
+        :Choose an action;
+
+        switch (Selected action?)
+
+        case (Create Flag)
+            :Enter name and description;
+            :Submit feature flag;
+
+            if (Valid and unique name?) then (Yes)
+                :Save new flag to JSON storage;
+                :Display success message;
+                :Refresh dashboard;
+            else (No)
+                :Display validation error;
+            endif
+
+        case (Search Flags)
+            :Enter search keyword;
+            :Display matching flags;
+
+        case (Delete Flag)
+            :Select feature flag;
+
+            if (Confirm deletion?) then (Yes)
+                :Send delete request;
+
+                if (Flag exists?) then (Yes)
+                    :Remove flag from JSON storage;
+                    :Display success message;
+                    :Refresh dashboard;
+                else (No)
+                    :Display error message;
+                endif
+
+            else (No)
+                :Cancel deletion;
+            endif
+
+        endswitch
+
+    repeat while (Continue managing flags?) is (Yes)
+    -> No;
+
+else (No)
+    :Display loading error;
+endif
+
+:Exit dashboard;
+
+stop
+
+@enduml

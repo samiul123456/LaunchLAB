@@ -1,0 +1,68 @@
+
+@startuml system-architecture
+
+title LaunchLAB - System Architecture
+
+top to bottom direction
+
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam componentStyle rectangle
+skinparam defaultTextAlignment center
+skinparam ArrowColor #6366F1
+
+actor "Developer" as Dev
+
+node "Client Layer" #EEF2FF {
+
+    component "Web Browser" as Browser
+
+    component "Frontend Dashboard" as UI {
+        component "HTML" as HTML
+        component "CSS" as CSS
+        component "JavaScript" as JS
+    }
+}
+
+node "Application Layer" #E0F2FE {
+
+    component "Node.js Runtime" as Node
+    component "Express REST API" as API
+
+    component "Flag Management Logic" as Logic
+
+}
+
+node "Data Layer" #DCFCE7 {
+
+    database "flags.json" as Storage
+
+}
+
+Dev --> Browser : User interaction
+Browser --> UI : Render dashboard
+
+UI <--> API : HTTP / JSON
+
+Node -- API
+API --> Logic : Process requests
+Logic <--> Storage : Read / Write
+
+note right of API
+    GET /api/flags
+    POST /api/flags
+    DELETE /api/flags/:id
+end note
+
+note right of Storage
+    Local JSON storage
+    Feature flag records
+end note
+
+note bottom of UI
+    Responsive interface
+    Search and statistics
+    Create and delete flags
+end note
+
+@enduml

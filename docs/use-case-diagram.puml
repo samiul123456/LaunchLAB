@@ -1,0 +1,48 @@
+
+@startuml
+
+title LaunchLAB - UML Use Case Diagram
+
+left to right direction
+
+skinparam backgroundColor white
+skinparam actorStyle awesome
+skinparam shadowing false
+
+skinparam usecase {
+    BackgroundColor #EEF2FF
+    BorderColor #6366F1
+    FontColor #1E293B
+}
+
+actor "Developer" as Dev
+
+rectangle "LaunchLAB Feature Management System" {
+
+    usecase "Create Feature Flag" as UC1
+    usecase "List All Flags" as UC2
+    usecase "Search Feature Flags" as UC3
+    usecase "Toggle Flag ON/OFF" as UC4
+    usecase "Configure Rollout" as UC5
+    usecase "Delete Feature Flag" as UC6
+    usecase "View Dashboard Statistics" as UC7
+
+}
+
+Dev -- UC1
+Dev -- UC2
+Dev -- UC3
+Dev -- UC4
+Dev -- UC5
+Dev -- UC6
+Dev -- UC7
+
+note right of UC4
+    Pending frontend integration
+end note
+
+note right of UC5
+    Pending frontend integration
+end note
+
+@enduml
