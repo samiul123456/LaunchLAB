@@ -1,0 +1,49 @@
+@startuml LaunchLAB Class Diagram
+title LaunchLAB – Class Diagram
+
+skinparam classAttributeIconSize 0
+hide empty members
+
+class Flag <<data>> {
+  + id : number
+  + name : string
+  + description : string
+  + enabled : boolean
+  + rollout : number   ' 0–100 %
+  + createdAt : string ' ISO date
+}
+
+class FlagStore <<module>> {
+  - DATA_FILE : string = "flags.json"
+  + readFlags() : Flag[]
+  + saveFlags(flags : Flag[]) : void
+}
+
+class FlagAPI <<Express server>> {
+  + createFlag()   ' POST /api/flags (#1)
+  + toggleFlag()   ' PATCH /api/flags/:id/toggle (#2)
+  + listFlags()    ' GET /api/flags (#3)
+  + deleteFlag()   ' DELETE /api/flags/:id (#4)
+  + setRollout()   ' PATCH /api/flags/:id/rollout (#5)
+  + checkUser()    ' GET /api/flags/:id/check?user= (#5)
+  + searchFlags()  ' GET /api/flags/search?name= (#11)
+}
+
+class Dashboard <<script.js>> {
+  + createFlag()
+  + toggleFlag()
+  + deleteFlag()
+  + showFlags()
+  + filterList()
+}
+
+class SearchBox <<search.js>> {
+  + runSearch()
+  + showLine(text : string)
+}
+
+FlagAPI --> FlagStore : reads / saves
+FlagStore "1" o-- "0..*" Flag : stores
+Dashboard ..> FlagAPI : HTTP requests
+SearchBox ..> FlagAPI : GET /api/flags/search (#13)
+@enduml
