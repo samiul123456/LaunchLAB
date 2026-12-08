@@ -22,6 +22,14 @@
             <p>Manage, monitor and control your application features.</p>
         </section>
 
+        <!-- Issue #13: Search box -->
+        <section class="search-box">
+            <h2>Search flags</h2>
+            <input type="text" id="apiSearchInput" placeholder="Type a flag name...">
+            <button id="apiSearchButton">Search</button>
+            <ul id="apiSearchResults"></ul>
+        </section>
+
         <section class="stats" aria-label="Flag statistics">
             <div class="stat-card">
                 <h3>Total Flags</h3>
@@ -106,5 +114,7 @@
 
     <script src="script.js"></script>
 
+
+<script src="search.js"></script>
 </body>
 </html>
