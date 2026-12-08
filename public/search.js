@@ -1,42 +1,44 @@
 // Issue #13: Search box on the dashboard
-const searchInput = document.getElementById('searchInput');
-const searchButton = document.getElementById('searchButton');
-const searchResults = document.getElementById('searchResults');
+// Everything is inside { } so names don't clash with script.js
+{
+  const input = document.getElementById('apiSearchInput');
+  const button = document.getElementById('apiSearchButton');
+  const results = document.getElementById('apiSearchResults');
 
-// Show one line of text in the results list
-function showMessage(text) {
-  const item = document.createElement('li');
-  item.textContent = text;
-  searchResults.appendChild(item);
-}
-
-// Ask the server for flags that match the text
-async function searchFlags() {
-  const text = searchInput.value.trim();
-  searchResults.innerHTML = '';
-
-  if (!text) {
-    showMessage('Please type a name to search');
-    return;
+  // Show one line of text under the search box
+  function showLine(text) {
+    const item = document.createElement('li');
+    item.textContent = text;
+    results.appendChild(item);
   }
 
-  try {
-    const res = await fetch('/api/flags/search?name=' + encodeURIComponent(text));
-    const data = await res.json();
+  // Ask the server for flags that match the text
+  async function runSearch() {
+    const text = input.value.trim();
+    results.innerHTML = '';
 
-    if (!res.ok) {
-      showMessage(data.error); // e.g. "No flags found"
+    if (!text) {
+      showLine('Please type a name to search');
       return;
     }
 
-    data.forEach(flag => showMessage(flag.name));
-  } catch (err) {
-    showMessage('Something went wrong. Is the server running?');
-  }
-}
+    try {
+      const res = await fetch('/api/flags/search?name=' + encodeURIComponent(text));
+      const data = await res.json();
 
-// Search when the button is clicked or Enter is pressed
-searchButton.addEventListener('click', searchFlags);
-searchInput.addEventListener('keydown', e => {
-  if (e.key === 'Enter') searchFlags();
-});
+      if (!res.ok) {
+        showLine(data.error); // e.g. "No flags found"
+        return;
+      }
+
+      data.forEach(flag => showLine(flag.name));
+    } catch (err) {
+      showLine('Something went wrong. Is the server running?');
+    }
+  }
+
+  button.addEventListener('click', runSearch);
+  input.addEventListener('keydown', e => {
+    if (e.key === 'Enter') runSearch();
+  });
+}
