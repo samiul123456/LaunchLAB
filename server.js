@@ -18,7 +18,29 @@ function readFlags() {
 // Save all flags to the file
 function saveFlags(flags) {
   fs.writeFileSync(DATA_FILE, JSON.stringify(flags, null, 2));
-}
+} 
+
+// Issue #11: Search flag by name
+app.get('/api/flags/search', (req, res) => {
+  // Get the text the user typed, and make it small letters
+  const text = (req.query.name || '').trim().toLowerCase();
+
+  // Error check: search text must not be empty
+  if (!text) {
+    return res.status(400).json({ error: 'Please type a name to search' });
+  }
+
+  // Keep only the flags whose name has the text in it
+  const flags = readFlags();
+  const found = flags.filter(flag => flag.name.toLowerCase().includes(text));
+
+  // If nothing matches, say so
+  if (found.length === 0) {
+    return res.status(404).json({ error: 'No flags found' });
+  }
+
+  res.json(found);
+});
 
 // Issue #1: Create a flag
 app.post('/api/flags', (req, res) => {
